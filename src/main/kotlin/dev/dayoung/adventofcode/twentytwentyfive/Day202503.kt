@@ -17,21 +17,24 @@ class Day202503: PuzzleSolution(2025, 3) {
     }
 
     fun partTwo(input: List<String>): Long {
-        val banksOn = input.map { bank ->
-            bank.map { it.digitToInt() }.let { str: List<Int> ->
-                val on = mutableListOf<Int>()
-                val candidates = str.toMutableList()
-                while (on.size < 12) {
-                    val cur = candidates.dropLast(11 - on.size)
-                    val max = cur.max()
-                    on.add(max)
-                    val maxIdx = cur.indexOf(max)
-                    candidates.subList(0, maxIdx + 1).clear()
-                }
-                on
-            }.joinToString("").toLong()
-        }
-        return banksOn.sum()
+//        val totalJoltage by liveVarOf<Long>()
+//        session {
+            val banksOn = input.map { bank ->
+                bank.map { it.digitToInt() }.let { str: List<Int> ->
+                    val on = mutableListOf<Int>()
+                    val candidates = str.toMutableList()
+                    while (on.size < 12) {
+                        val cur = candidates.dropLast(11 - on.size)
+                        val max = cur.max()
+                        on.add(max)
+                        val maxIdx = cur.indexOf(max)
+                        candidates.subList(0, maxIdx + 1).clear()
+                    }
+                    on
+                }.joinToString("").toLong()
+            }
+            return banksOn.sum()
+//        }
     }
 
     override fun solve(sampleMode: Boolean) {
@@ -40,4 +43,8 @@ class Day202503: PuzzleSolution(2025, 3) {
             log.info { "Part Two: ${partTwo(input)}" }
         }
     }
+}
+
+fun main() {
+    Day202503().main()
 }
