@@ -3,12 +3,38 @@ package dev.dayoung.adventofcode.twentytwentysix
 import dev.dayoung.adventofcode.PuzzleSolution
 import dev.dayoung.adventofcode.Utils
 import dev.dayoung.adventofcode.structures.Grid
+import dev.dayoung.adventofcode.structures.Vec2i
 import kotlin.time.measureTime
 
 typealias P1Input = Grid<Char>
 typealias P2Input = Grid<Char>
 
 class Day202603 : PuzzleSolution(2026, 3, true) {
+    fun testAnchor(input: P1Input) {
+        val squares = input.coords.filter { input[it] == '#' && it.x < (input.width - 1) && it.y < (input.height - 1) }.sumOf { anchor ->
+            val maxScale = minOf(input.width - anchor.x, input.height - anchor.y)
+            (1 until maxScale).sumOf { scale ->
+                val ul = anchor to input[anchor]
+                val ur = (anchor + Vec2i(scale, 0)).let { it to input[it] }
+                val ll = (anchor + Vec2i(0, scale)).let { it to input[it] }
+                val lr = (anchor + Vec2i(scale, scale)).let { it to input[it] }
+                input.printVisited(setOf(ul, ur, ll, lr).map { it.first }.toSet())
+                println("UL: ${ul.first}(${ul.second}); UR: ${ur.first}(${ur.second}); LL: ${ll.first}(${ll.second}); LR: ${lr.first}(${lr.second})")
+                val all = listOf(ul.second, ur.second, ll.second, lr.second).all { it == '#' }
+                if(all) 1 else 0
+            }.also { println("==========")}
+        }
+        println(squares)
+    }
+
+    fun testAnchor2(input: P1Input) {
+        val anchors = input.coords.filter { input[it] == '#' && it.x < (input.width - 2) && it.y < (input.height - 2) }
+        anchors.sumOf { anchor ->
+
+            0
+        }
+    }
+
     fun partOne(input: P1Input): Int {
         val squareCount = (0 ..< input.width - 1).sumOf { xShift ->
             (0 ..< input.height - 1).sumOf { yShift->
@@ -53,7 +79,11 @@ class Day202603 : PuzzleSolution(2026, 3, true) {
     }
 
     val parser: (List<String>) -> Grid<Char> = { input ->
-        Grid(input.joinToString("").toList(), input.first().length, input.size)
+        Grid(input.joinToString("").toList(), input.first().length, input.size, Grid.ReturnDefault('.'))
+    }
+
+    fun getInput(sampleMode: Boolean): Grid<Char> {
+        return Utils.readInputResource("2026/three.txt", sampleMode)?.let { parser(it) }!!
     }
 
     override fun solve(sampleMode: Boolean) {
@@ -68,7 +98,7 @@ class Day202603 : PuzzleSolution(2026, 3, true) {
 }
 
 fun main() {
-    println(measureTime {
-        Day202603().solve(true)
-    }.inWholeMilliseconds)
+    val puzzle = Day202603()
+    val input = puzzle.getInput(true)
+    puzzle.testAnchor(input)
 }
