@@ -155,7 +155,7 @@ class Day202509: PuzzleSolution(PUZZLE_YEAR, PUZZLE_DAY) {
     }
 
     fun partOne(areaCache: List<Triple<Vec2i, Vec2i, Long>>): Long {
-        return areaCache.maxBy { it.third }.logit("Points of largest").third
+        return areaCache.maxBy { it.third }.third
     }
 
     fun partTwo(points: List<Vec2i>, areaCache: List<Triple<Vec2i, Vec2i, Long>>): Long {
@@ -197,7 +197,7 @@ class Day202509: PuzzleSolution(PUZZLE_YEAR, PUZZLE_DAY) {
     }
 }
 
-fun main() = Day202509().solve(false)
+fun main() = Day202509().solve(true)
 
 
 //. . . . . . . . . . . . . . . . . .

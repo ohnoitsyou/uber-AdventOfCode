@@ -16,7 +16,7 @@ open class Grid<T>(open val points: List<T>, val width: Int, val height: Int, op
         }
     }
 
-    class Loop<T>(): OOBBehavior<T> {
+    class Loop<T>: OOBBehavior<T> {
         override fun oob(grid: Grid<T>, point: Vec2i): Pair<Vec2i, T> {
             val x = point.x % grid.width
             val y = point.y % grid.height

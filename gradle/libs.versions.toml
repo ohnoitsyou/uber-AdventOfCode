@@ -1,0 +1,25 @@
+[versions]
+koin-bom = "4.1.1"  # Stable version
+koin-annotations = "2.3.1"
+ksp = "2.3.2"
+serialization = "2.3.0"
+serialization-hocon = "1.10.0-RC"
+config4k = "0.7.0"
+hoplite = "2.9.0"
+hoplite-hocon = "3.0.0.RC1"
+
+
+[libraries]
+koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koin-bom" }
+koin-core = { module = "io.insert-koin:koin-core" }
+koin-jsr330 = { module = "io.insert-koin:koin-jsr330", version.ref = "koin-annotations" }
+koin-annotations = { module = "io.insert-koin:koin-annotations", version.ref = "koin-annotations" }
+koin-ksp = { module = "io.insert-koin:koin-ksp-compiler", version.ref = "koin-annotations" }
+kotlinx-serialization-hocon = { module = "org.jetbrains.kotlinx:kotlinx-serialization-hocon", version.ref = "serialization-hocon"}
+config4k = { module = "io.github.config4k:config4k", version.ref = "config4k" }
+hoplite-core = { module = "com.sksamuel.hoplite:hoplite-core", version.ref = "hoplite" }
+hoplite-hocon = { module = "com.sksamuel.hoplite:hoplite-hocon", version.ref = "hoplite-hocon" }
+
+[plugins]
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "serialization" }

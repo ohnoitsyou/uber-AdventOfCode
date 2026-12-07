@@ -1,5 +1,8 @@
 package dev.dayoung.adventofcode.structures
 
+import dev.dayoung.adventofcode.structures.Vec2i
+import dev.dayoung.adventofcode.structures.Vec2iV
+
 //typealias GridPosition = Vec2i
 
 class AStarNav {
@@ -52,7 +55,7 @@ class AStarNav {
     fun aStarSearch2(start: Vec2i, finish: Vec2i, grid: ObstacleGrid<Char>): Pair<List<Vec2i>, Int> {
         val openSet = mutableSetOf(start)
         val closedSet = mutableSetOf<Vec2i>()
-        val costFromStart = mutableMapOf(start to 0).withDefault { ObstacleGrid.MAX_MOVE_COST }
+        val costFromStart = mutableMapOf(start to 0)
         val estimatedTotalCost = mutableMapOf(start to start.heuristicDistance(finish))
 
         val cameFrom = mutableMapOf<Vec2i, Vec2i>()  // Used to generate path by back tracking
@@ -74,7 +77,7 @@ class AStarNav {
             neighbors.filterNot { closedSet.contains(it) }  // Exclude previous visited vertices
                 .forEach { neighbour ->
                     val score = costFromStart.getValue(currentPos) + grid.moveCost(currentPos, neighbour)
-                    if (score < costFromStart.getValue(neighbour)) {
+                    if (score < costFromStart.getOrDefault(neighbour, 999999999)) {
                         if (!openSet.contains(neighbour)) {
                             openSet.add(neighbour)
                         }

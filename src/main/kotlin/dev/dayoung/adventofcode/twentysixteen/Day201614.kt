@@ -22,15 +22,15 @@ class Day201614 : PuzzleSolution(2016, 14){
         while(validCount < 64) {
             val candidate = md.digest("$input$idx".toByteArray()).toHexString()
 
-            fiveRx.findAll(candidate).forEach { mr ->
-                val (c) = mr.destructured
-                log.info { "$idx: Found sequence of 5 $c : ${mr.value}" }
-                hashes.firstOrNull {  it.first == c && idx <= it.second }?.let {
-                    log.info { "found matching 5 stack: $c ${it.first}" }
-                    hashes.remove(it)
-                    validCount++
-                }
-            }
+//            fiveRx.findAll(candidate).forEach { mr ->
+//                val (c) = mr.destructured
+//                log.info { "$idx: Found sequence of 5 $c : ${mr.value}" }
+//                hashes.firstOrNull {  it.first == c && idx <= it.second }?.let {
+//                    log.info { "found matching 5 stack: $c ${it.first}" }
+//                    hashes.remove(it)
+//                    validCount++
+//                }
+//            }
 
             tripRx.find(candidate)?.let { mr ->
                 val (c) = mr.destructured
