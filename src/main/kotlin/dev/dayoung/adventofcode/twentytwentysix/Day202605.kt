@@ -78,7 +78,3 @@ class Day202605 : PuzzleSolution(2026, 5, true) {
         log.info { "Part 2: ${ansTwo.value}" }
     }
 }
-
-fun main() {
-    Day202605().solve(false)
-}
